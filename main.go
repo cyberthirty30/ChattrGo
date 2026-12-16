@@ -62,7 +62,7 @@ func parseFlagString(s string) (uint32, error) {
 	for _, c := range s {
 		flag, ok := flags[c]
 		if !ok {
-			return 0, fmt.Errorf("unknown flag %q", c)
+			return 0, fmt.Errorf("%w: unknown flag %q", errUsage, c)
 		}
 		value |= flag
 	}
